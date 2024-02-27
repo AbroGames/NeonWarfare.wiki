@@ -1,4 +1,4 @@
-**Шина событий** - это, пожалуй, самая важная часть, вокруг которой крутится весь проект. Все игровые механики, взаимодействия запросы данных и даже вызовы некоторых методов из других систем, всё это происходит через шину событий.
+**Шина событий** - это, пожалуй, самая важная часть, вокруг которой крутится весь проект. Все игровые механики, взаимодействия, запросы данных и даже вызовы некоторых методов из других систем, всё это происходит через шину событий.
 
 Хотя чисто технически шина событий отвечает за довольно простую реализацию паттерна *sub/pub*, на самом деле название *шина событий* не отражает особенности её применения в проекте в полной мере. 
 
@@ -82,7 +82,7 @@ public sealed class GameService
 	// Упрощенный вариант обработчика запросов.
 	// Возвращаемое значение будет автоматически передано в SetResult()
 	[EventListener]
-	public SomeResult SimplifiedOnSomeQuery(SomeQuery query)
+	public SomeResult OnSomeQuery(SomeQuery query)
 	{
 		return new SomeResult();
 	}
@@ -194,5 +194,4 @@ public readonly record struct SomeEvent(SomeEventData Data) : IEvent;
 > - Имена запросов (подтипы `QueryEvent`) должны оканчиваться словом `Query` (например *GetBattleWorldQuery* или просто *BattleWorldQuery*)
 > - Имена сетевых пакетов (подтипы `AbstractPacket`) должны оканчиваться словом `Packet` (например *PlayerInfoPacket(PlayerInfo Info)*)
 > - Имена запросов на выполнение действия, предполагающие обязательную обработку события должны оканчиваться словом `Request` (например *ApplyDamageRequest(Damage Damage, Caharcter Target)*)
-> - Имена событий изменения важных (глобальных) состояний должны оканчиваться словом `Notification` (например *GameStateChangedNotification(Node OldState, Node NewState)*)
 > - Все остальные события должны оканчиваться словом `Event` (например *CharacterTookDamageEvent(Damage Damage, Caharcter Target)*)
