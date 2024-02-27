@@ -25,7 +25,8 @@
 EventBus.Subcribe(OnSomeEvent);
 
 // Обработчик события SomeEvent
-private void OnSomeEvent(SomeEvent evt){
+private void OnSomeEvent(SomeEvent evt)
+{
 	evt.DoSomething();
 }
 ```
