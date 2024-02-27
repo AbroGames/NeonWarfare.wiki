@@ -22,7 +22,7 @@
 Ручной способ взаимодействия в целом отличается от автоматического только тем, что вам нужно самостоятельно подписывать свои обработчики на события путем вызова метода `Subscribe`:
 ```c#
 // Подписка метода OnSomeEvent на событие SomeEvent
-EventBus.Subcribe(OnSomeEvents);
+EventBus.Subcribe(OnSomeEvent);
 
 // Обработчик события SomeEvent
 private void OnSomeEvent(SomeEvent evt){
