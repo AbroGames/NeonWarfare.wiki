@@ -4,4 +4,5 @@
 
 - [EventBus. Что это и как этим пользоваться.](./EventBus)
 - [Network. Как слать пакеты в мультиплеере.](./Network)
+- [Страшные штуки про EventBus](./EventBus-Instance-resolving)
 
